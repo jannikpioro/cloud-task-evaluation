@@ -24,13 +24,25 @@ for command in openstack jq curl; do command -v "$command" >/dev/null || { echo 
 prefix="cloud-task-$agent_id"
 
 server_ids="$(openstack server list --name "$prefix" -f json | jq -r '.[].ID')"
+floating_ip_ids=()
 if [ -n "$server_ids" ]; then
-  while IFS= read -r id; do openstack server delete "$id"; done <<<"$server_ids"
+  while IFS= read -r id; do
+    while IFS=$'\t' read -r floating_ip_id floating_ip_address; do
+      [ -n "$floating_ip_id" ] || continue
+      openstack server remove floating ip "$id" "$floating_ip_address" >/dev/null 2>&1 || true
+      floating_ip_ids+=("$floating_ip_id")
+    done < <(openstack floating ip list --server "$id" -f json | jq -r '.[] | [.ID, .["Floating IP Address"]] | @tsv')
+    openstack server delete "$id"
+  done <<<"$server_ids"
   for _ in $(seq 1 60); do
     [ "$(openstack server list --name "$prefix" -f json | jq 'length')" -eq 0 ] && break
     sleep 5
   done
 fi
+
+for floating_ip_id in "${floating_ip_ids[@]}"; do
+  openstack floating ip delete "$floating_ip_id"
+done
 
 volume_ids="$(openstack volume list --name "$prefix" -f json | jq -r '.[].ID // empty')"
 if [ -n "$volume_ids" ]; then while IFS= read -r id; do openstack volume delete "$id"; done <<<"$volume_ids"; fi
@@ -47,5 +59,10 @@ fi
 
 remaining="$(openstack server list --name "$prefix" -f json | jq 'length')"
 [ "$remaining" -eq 0 ] || { echo "FEHLER: Restserver mit Prefix $prefix vorhanden." >&2; exit 1; }
+[ "$(openstack volume list --name "$prefix" -f json | jq 'length')" -eq 0 ] || { echo "FEHLER: Restvolumes mit Prefix $prefix vorhanden." >&2; exit 1; }
+if openstack security group show "$prefix-k3s-sg" >/dev/null 2>&1; then
+  echo "FEHLER: Security Group $prefix-k3s-sg konnte nicht geloescht werden." >&2
+  exit 1
+fi
 rm -rf "$ROOT/.runtime" "$ROOT/results/checks" "$ROOT/.env"
 echo "Reset fuer $agent_id abgeschlossen."
