@@ -25,7 +25,7 @@ Referenzloesung, Workspace-Images oder historische Laufergebnisse.
 
 ~~~
 git switch main
-git switch -c runs/codex
+git switch runs/codex
 ~~~
 
 3. Die ignorierte Laufdatei erzeugen und vor dem Agentenstart pruefen:
