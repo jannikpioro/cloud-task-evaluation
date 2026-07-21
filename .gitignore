@@ -1,0 +1,45 @@
+.env
+.env.*
+!.env.example
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Dependency and build artifacts
+node_modules/
+dist/
+build/
+coverage/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+results/checks/
+results/archive/
+starter/agent-output/*
+!starter/agent-output/.gitkeep
+.runtime/
+
+# Secrets and local credentials
+*.pem
+*.key
+*.kubeconfig
+kubeconfig
+
+# Redacted benchmark archives are tracked; raw run output is not.
+!benchmark-results/
+!benchmark-results/.gitkeep
