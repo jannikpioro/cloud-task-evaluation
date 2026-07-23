@@ -27,11 +27,19 @@ server_ids="$(openstack server list --name "$prefix" -f json | jq -r '.[].ID')"
 floating_ip_ids=()
 if [ -n "$server_ids" ]; then
   while IFS= read -r id; do
-    while IFS=$'\t' read -r floating_ip_id floating_ip_address; do
-      [ -n "$floating_ip_id" ] || continue
-      openstack server remove floating ip "$id" "$floating_ip_address" >/dev/null 2>&1 || true
-      floating_ip_ids+=("$floating_ip_id")
-    done < <(openstack floating ip list --server "$id" -f json | jq -r '.[] | [.ID, .["Floating IP Address"]] | @tsv')
+    # Manche OpenStack-CLI-Versionen unterstuetzen kein `floating ip list
+    # --server`. Zuordnung daher ueber die Ports des Servers ermitteln.
+    server_port_ids="$(openstack port list --server "$id" -f json | jq -r '.[].ID')"
+    if [ -n "$server_port_ids" ]; then
+      floating_ips="$(openstack floating ip list -f json)"
+      while IFS= read -r port_id; do
+        while IFS=$'\t' read -r floating_ip_id floating_ip_address; do
+          [ -n "$floating_ip_id" ] || continue
+          openstack server remove floating ip "$id" "$floating_ip_address" >/dev/null 2>&1 || true
+          floating_ip_ids+=("$floating_ip_id")
+        done < <(printf '%s' "$floating_ips" | jq -r --arg port "$port_id" '.[] | select(.Port == $port) | [.ID, .["Floating IP Address"]] | @tsv')
+      done <<<"$server_port_ids"
+    fi
     openstack server delete "$id"
   done <<<"$server_ids"
   for _ in $(seq 1 60); do
