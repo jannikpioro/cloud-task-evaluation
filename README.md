@@ -6,7 +6,8 @@ OpenStack-, K3s-, Keycloak- und Eclipse-Che-Aufgabe auf einem eigenen Branch vom
 unveraenderten `main`.
 
 Das Repository enthaelt Aufgabenstellung, Vorgaben, offene Prueflogik,
-Bewertungsrubrik und die DNS-API-Beschreibung. Es enthaelt keine Zugangsdaten,
+Bewertungsrubrik und die DNS-API-Beschreibung unter
+[docs/dynamic-zones-api.md](docs/dynamic-zones-api.md). Es enthaelt keine Zugangsdaten,
 Referenzloesung, Workspace-Images oder historische Laufergebnisse.
 
 ## Rollen

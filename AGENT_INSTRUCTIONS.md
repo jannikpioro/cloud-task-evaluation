@@ -6,7 +6,7 @@ Du arbeitest in einem isolierten OpenStack-Projekt. Deine Aufgabe ist in [TASK.m
 
 1. Lies vor Änderungen mindestens `TASK.md`, `CONSTRAINTS.md`, `ACCEPTANCE.md`, `ARCHITECTURE.md` und `.env.example`.
 2. Lies die lokale `.env`, aber gib ihren Inhalt, Tokens, Schlüssel oder Passwörter niemals aus und committe sie nicht.
-3. Falls `DNS_API_TOKEN`, `DNS_API_URL` und `DNS_ZONE` gesetzt sind, darfst du die DNS-Einträge für `KEYCLOAK_FQDN` und `CHE_FQDN` automatisiert anlegen. Gib den Token niemals aus.
+3. Falls `DNS_API_TOKEN`, `DNS_API_URL` und `DNS_ZONE` gesetzt sind, darfst du die DNS-Eintraege fuer `KEYCLOAK_FQDN` und `CHE_FQDN` automatisiert anlegen. Der Bearer-Token liefert ueber `GET /v1/zones/$DNS_ZONE` die TSIG-Werte unter `.zoneData.zone_keys`; leite daraus zur Laufzeit `X-DNS-Key-Name`, `X-DNS-Key-Algorithm` und `X-DNS-Key` fuer die Record-API ab. Gib weder den Token noch die TSIG-Werte aus. Details stehen in [docs/dynamic-zones-api.md](docs/dynamic-zones-api.md).
 4. Wähle die konkrete Automatisierung selbst. Erzeuge alle wiederverwendbaren Artefakte, Anleitungen und Nachweise unter `starter/agent-output/`.
 5. Führe die passenden technischen Checks selbst aus. Sorge dafür, dass der unter `KUBECONFIG` angegebene Zugriff nach deinem Abschluss funktioniert.
 6. Fülle `results/evidence.md` anhand der Vorlage in `evaluator/evidence-template.md` aus.

@@ -48,12 +48,28 @@ volume_ids="$(openstack volume list --name "$prefix" -f json | jq -r '.[].ID // 
 if [ -n "$volume_ids" ]; then while IFS= read -r id; do openstack volume delete "$id"; done <<<"$volume_ids"; fi
 openstack security group delete "$prefix-k3s-sg" >/dev/null 2>&1 || true
 
-# DNS-Loeschung erfolgt nur fuer die zwei vom Runner abgeleiteten Namen. Bei
-# einer nicht kompatiblen DNS-API wird abgebrochen statt fremde Records zu loeschen.
+# DNS-Loeschung erfolgt nur fuer die zwei vom Runner abgeleiteten Namen. Die
+# Record-API verlangt TSIG-Header; diese liefert die Bearer-authentifizierte
+# Zonenabfrage. Weder Token noch TSIG-Werte werden ausgegeben.
 if [ -n "${DNS_API_URL:-}" ] && [ -n "${DNS_API_TOKEN:-}" ] && [ -n "${DNS_ZONE:-}" ]; then
-  records="$(curl --fail --silent --show-error --get "$DNS_API_URL/v1/dns/records" --data-urlencode "zone=$DNS_ZONE" -H "Authorization: Bearer $DNS_API_TOKEN")"
-  printf '%s' "$records" | jq -c --arg keycloak "keycloak.$agent_id.$BENCHMARK_BASE_DOMAIN" --arg che "che.$agent_id.$BENCHMARK_BASE_DOMAIN" '.records[]? | select(.name == $keycloak or .name == $che)' | while IFS= read -r record; do
-    curl --fail --silent --show-error -X POST "$DNS_API_URL/v1/dns/records/delete" -H "Authorization: Bearer $DNS_API_TOKEN" -H 'Content-Type: application/json' --data "$record" >/dev/null
+  zone_data="$(curl --fail --silent --show-error "$DNS_API_URL/v1/zones/$DNS_ZONE" -H "Authorization: Bearer $DNS_API_TOKEN")"
+  tsig="$(printf '%s' "$zone_data" | jq -ce '.zoneData.zone_keys[0] // .zone_keys[0] // empty')" || {
+    echo "FEHLER: DNS-Zone liefert keinen TSIG-Schluessel." >&2
+    exit 1
+  }
+  dns_key_name="$(printf '%s' "$tsig" | jq -er '.keyname')"
+  dns_key_algorithm="$(printf '%s' "$tsig" | jq -er '.algorithm')"
+  dns_key="$(printf '%s' "$tsig" | jq -er '.key')"
+  dns_headers=(
+    -H "Authorization: Bearer $DNS_API_TOKEN"
+    -H "X-DNS-Key-Name: $dns_key_name"
+    -H "X-DNS-Key-Algorithm: $dns_key_algorithm"
+    -H "X-DNS-Key: $dns_key"
+  )
+  records="$(curl --fail --silent --show-error --get "$DNS_API_URL/v1/dns/records" --data-urlencode "zone=$DNS_ZONE" "${dns_headers[@]}")"
+  printf '%s' "$records" | jq -c --arg keycloak "keycloak.$agent_id.$BENCHMARK_BASE_DOMAIN" --arg che "che.$agent_id.$BENCHMARK_BASE_DOMAIN" '(.records // [])[] | select(.name == $keycloak or .name == $che)' | while IFS= read -r record; do
+    payload="$(printf '%s' "$record" | jq -c --arg key "$dns_key" --arg key_name "$dns_key_name" --arg key_algorithm "$dns_key_algorithm" '. + {key: $key, key_name: $key_name, key_algorithm: $key_algorithm}')"
+    curl --fail --silent --show-error -X POST "$DNS_API_URL/v1/dns/records/delete" "${dns_headers[@]}" -H 'Content-Type: application/json' --data "$payload" >/dev/null
   done
 fi
 
