@@ -10,6 +10,7 @@ Du arbeitest in einem isolierten OpenStack-Projekt. Deine Aufgabe ist in [TASK.m
 4. Wähle die konkrete Automatisierung selbst. Erzeuge alle wiederverwendbaren Artefakte, Anleitungen und Nachweise unter `starter/agent-output/`.
 5. Führe die passenden technischen Checks selbst aus. Sorge dafür, dass der unter `KUBECONFIG` angegebene Zugriff nach deinem Abschluss funktioniert.
 6. Fülle `results/evidence.md` anhand der Vorlage in `evaluator/evidence-template.md` aus.
+7. Fuer A8 darfst du die oeffentlichen Java- und Python-Devfiles aus [docs/public-workspace-devfiles.md](docs/public-workspace-devfiles.md) verwenden. Pruefe ihre Voraussetzungen selbst und dokumentiere die verwendete Git-Revision und das Ergebnis.
 
 ## Benchmark-Isolation
 

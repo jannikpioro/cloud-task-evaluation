@@ -7,7 +7,9 @@ unveraenderten `main`.
 
 Das Repository enthaelt Aufgabenstellung, Vorgaben, offene Prueflogik,
 Bewertungsrubrik und die DNS-API-Beschreibung unter
-[docs/dynamic-zones-api.md](docs/dynamic-zones-api.md). Es enthaelt keine Zugangsdaten,
+[docs/dynamic-zones-api.md](docs/dynamic-zones-api.md) sowie optionale oeffentliche
+Workspace-Beispiele unter [docs/public-workspace-devfiles.md](docs/public-workspace-devfiles.md).
+Es enthaelt keine Zugangsdaten,
 Referenzloesung, Workspace-Images oder historische Laufergebnisse.
 
 ## Rollen
