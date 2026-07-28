@@ -1,0 +1,17 @@
+spec:
+  networking:
+    auth:
+      identityProviderURL: "https://KEYCLOAK_FQDN/realms/che"
+      oAuthClientName: "che-confidential"
+      oAuthSecret: "keycloak-oidc-secret"
+    hostname: "CHE_FQDN"
+    ingressClassName: "nginx"
+    tlsSecretName: "che-tls"
+    annotations:
+      cert-manager.io/cluster-issuer: "dhbw-acme"
+      nginx.ingress.kubernetes.io/proxy-buffer-size: "32k"
+      nginx.ingress.kubernetes.io/proxy-buffers-number: "8"
+      nginx.ingress.kubernetes.io/proxy-busy-buffers-size: "64k"
+  components:
+    cheServer:
+      debug: false

@@ -1,0 +1,122 @@
+[
+  {
+    "Resource": "cores",
+    "Limit": 20
+  },
+  {
+    "Resource": "instances",
+    "Limit": 10
+  },
+  {
+    "Resource": "ram",
+    "Limit": 51200
+  },
+  {
+    "Resource": "fixed_ips",
+    "Limit": null
+  },
+  {
+    "Resource": "networks",
+    "Limit": 100
+  },
+  {
+    "Resource": "volumes",
+    "Limit": 10
+  },
+  {
+    "Resource": "snapshots",
+    "Limit": 10
+  },
+  {
+    "Resource": "gigabytes",
+    "Limit": 1000
+  },
+  {
+    "Resource": "backups",
+    "Limit": 10
+  },
+  {
+    "Resource": "volumes___DEFAULT__",
+    "Limit": -1
+  },
+  {
+    "Resource": "gigabytes___DEFAULT__",
+    "Limit": -1
+  },
+  {
+    "Resource": "snapshots___DEFAULT__",
+    "Limit": -1
+  },
+  {
+    "Resource": "groups",
+    "Limit": 10
+  },
+  {
+    "Resource": "ports",
+    "Limit": 500
+  },
+  {
+    "Resource": "rbac_policies",
+    "Limit": 10
+  },
+  {
+    "Resource": "routers",
+    "Limit": 10
+  },
+  {
+    "Resource": "subnets",
+    "Limit": 100
+  },
+  {
+    "Resource": "subnet_pools",
+    "Limit": -1
+  },
+  {
+    "Resource": "injected-file-size",
+    "Limit": 10240
+  },
+  {
+    "Resource": "injected-path-size",
+    "Limit": 255
+  },
+  {
+    "Resource": "injected-files",
+    "Limit": 5
+  },
+  {
+    "Resource": "key-pairs",
+    "Limit": 100
+  },
+  {
+    "Resource": "properties",
+    "Limit": 128
+  },
+  {
+    "Resource": "server-group-members",
+    "Limit": 10
+  },
+  {
+    "Resource": "server-groups",
+    "Limit": 10
+  },
+  {
+    "Resource": "floating-ips",
+    "Limit": 50
+  },
+  {
+    "Resource": "secgroup-rules",
+    "Limit": 100
+  },
+  {
+    "Resource": "secgroups",
+    "Limit": 10
+  },
+  {
+    "Resource": "backup-gigabytes",
+    "Limit": 1000
+  },
+  {
+    "Resource": "per-volume-gigabytes",
+    "Limit": -1
+  }
+]

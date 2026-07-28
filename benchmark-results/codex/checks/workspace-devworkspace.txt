@@ -1,0 +1,2 @@
+NAME            DEVWORKSPACE ID             PHASE     INFO
+codex-minimal   workspace96293cf6d38444ae   Running   Workspace is running

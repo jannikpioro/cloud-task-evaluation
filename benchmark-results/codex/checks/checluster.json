@@ -1,0 +1,114 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "org.eclipse.che/v2",
+            "kind": "CheCluster",
+            "metadata": {
+                "annotations": {
+                    "che.eclipse.org/checluster-defaults-cleanup": "{\"containers.resources\":\"true\",\"spec.components.dashboard.headerMessage\":\"true\",\"spec.components.pluginRegistry.openVSXURL\":\"true\",\"spec.devEnvironments.containerRunConfiguration.containerSecurityContext.capabilities.add\":\"true\",\"spec.devEnvironments.defaultComponents\":\"true\",\"spec.devEnvironments.defaultEditor\":\"true\",\"spec.devEnvironments.disableContainerBuildCapabilities\":\"true\"}",
+                    "reconcile-at": "1784908773"
+                },
+                "creationTimestamp": "2026-07-24T15:43:27Z",
+                "finalizers": [
+                    "cheGateway.clusterpermissions.finalizers.che.eclipse.org",
+                    "dashboard.clusterpermissions.finalizers.che.eclipse.org"
+                ],
+                "generation": 5,
+                "name": "eclipse-che",
+                "namespace": "eclipse-che",
+                "resourceVersion": "325920",
+                "uid": "1cf35eb2-8647-45ee-92a6-196e7ec71383"
+            },
+            "spec": {
+                "components": {
+                    "cheServer": {
+                        "debug": false,
+                        "logLevel": "INFO"
+                    },
+                    "dashboard": {
+                        "logLevel": "ERROR"
+                    },
+                    "devWorkspace": {},
+                    "devfileRegistry": {
+                        "disableInternalRegistry": true,
+                        "externalDevfileRegistries": [
+                            {
+                                "url": "https://registry.devfile.io"
+                            }
+                        ]
+                    },
+                    "imagePuller": {
+                        "enable": false,
+                        "spec": {}
+                    },
+                    "metrics": {
+                        "enable": true
+                    },
+                    "pluginRegistry": {
+                        "disableInternalRegistry": true
+                    }
+                },
+                "containerRegistry": {},
+                "devEnvironments": {
+                    "defaultNamespace": {
+                        "autoProvision": true,
+                        "template": "\u003cusername\u003e-che"
+                    },
+                    "disableContainerBuildCapabilities": true,
+                    "disableContainerRunCapabilities": true,
+                    "ignoredUnrecoverableEvents": [
+                        "FailedScheduling"
+                    ],
+                    "maxNumberOfWorkspacesPerUser": -1,
+                    "persistUserHome": {
+                        "enabled": true
+                    },
+                    "secondsOfInactivityBeforeIdling": 1800,
+                    "secondsOfRunBeforeIdling": -1,
+                    "security": {},
+                    "startTimeoutSeconds": 900,
+                    "storage": {
+                        "pvcStrategy": "per-user"
+                    }
+                },
+                "gitServices": {},
+                "networking": {
+                    "annotations": {
+                        "cert-manager.io/cluster-issuer": "dhbw-acme",
+                        "nginx.ingress.kubernetes.io/proxy-buffer-size": "32k",
+                        "nginx.ingress.kubernetes.io/proxy-buffers-number": "8",
+                        "nginx.ingress.kubernetes.io/proxy-busy-buffers-size": "64k"
+                    },
+                    "auth": {
+                        "gateway": {
+                            "configLabels": {
+                                "app": "che",
+                                "component": "che-gateway-config"
+                            }
+                        },
+                        "identityProviderURL": "https://keycloak.codex.pioro-at-stud-dhbw-ravensburg-de.users.dhbw.site/realms/che",
+                        "oAuthClientName": "che-confidential",
+                        "oAuthSecret": "keycloak-oidc-secret"
+                    },
+                    "domain": "che.codex.pioro-at-stud-dhbw-ravensburg-de.users.dhbw.site",
+                    "hostname": "che.codex.pioro-at-stud-dhbw-ravensburg-de.users.dhbw.site",
+                    "ingressClassName": "nginx",
+                    "tlsSecretName": "che-tls"
+                }
+            },
+            "status": {
+                "chePhase": "Active",
+                "cheURL": "https://che.codex.pioro-at-stud-dhbw-ravensburg-de.users.dhbw.site",
+                "cheVersion": "7.119.0",
+                "devfileRegistryURL": "",
+                "pluginRegistryURL": "",
+                "workspaceBaseDomain": "che.codex.pioro-at-stud-dhbw-ravensburg-de.users.dhbw.site"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

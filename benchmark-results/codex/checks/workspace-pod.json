@@ -1,0 +1,14 @@
+{
+  "name": "workspace96293cf6d38444ae-59545d9df4-csp6n",
+  "phase": "Running",
+  "containers": [
+    {
+      "name": "che-gateway",
+      "ready": true
+    },
+    {
+      "name": "tools",
+      "ready": true
+    }
+  ]
+}

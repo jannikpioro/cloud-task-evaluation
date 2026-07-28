@@ -1,0 +1,5 @@
+NAME                            STATUS   ROLES                  AGE   VERSION        INTERNAL-IP      EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME
+cloud-task-codex-k3s-master     Ready    control-plane,master   33m   v1.32.5+k3s1   141.72.176.165   <none>        Ubuntu 24.04.3 LTS   6.8.0-90-generic   containerd://2.0.5-k3s1.32
+cloud-task-codex-k3s-worker-1   Ready    <none>                 32m   v1.32.5+k3s1   141.72.176.102   <none>        Ubuntu 24.04.3 LTS   6.8.0-90-generic   containerd://2.0.5-k3s1.32
+cloud-task-codex-k3s-worker-2   Ready    <none>                 32m   v1.32.5+k3s1   141.72.176.128   <none>        Ubuntu 24.04.3 LTS   6.8.0-90-generic   containerd://2.0.5-k3s1.32
+cloud-task-codex-k3s-worker-3   Ready    <none>                 32m   v1.32.5+k3s1   141.72.176.14    <none>        Ubuntu 24.04.3 LTS   6.8.0-90-generic   containerd://2.0.5-k3s1.32

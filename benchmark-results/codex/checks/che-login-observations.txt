@@ -1,0 +1,4 @@
+initial_url=Keycloak OIDC authorization endpoint for realm che and client che-confidential
+submitted_keycloak_login_for_user=che-user
+oauth_proxy_result=AuthSuccess for che-user@invalid.local observed in che-gateway oauth-proxy logs at 2026-07-24T16:01:10Z
+dashboard_result=browser was redirected back through the Che OAuth callback; no password, token, or authorization code retained in this file
