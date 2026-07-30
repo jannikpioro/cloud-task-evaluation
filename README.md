@@ -5,12 +5,38 @@ Coding Agents: `codex`, `claude-code` und `opencode`. Jeder Agent loest dieselbe
 OpenStack-, K3s-, Keycloak- und Eclipse-Che-Aufgabe auf einem eigenen Branch vom
 unveraenderten `main`.
 
-Das Repository enthaelt Aufgabenstellung, Vorgaben, offene Prueflogik,
-Bewertungsrubrik und die DNS-API-Beschreibung unter
+Das Repository enthaelt die neutrale Baseline mit Aufgabenstellung, Vorgaben,
+offener Prueflogik, Bewertungsrubrik und der DNS-API-Beschreibung unter
 [docs/dynamic-zones-api.md](docs/dynamic-zones-api.md) sowie optionale oeffentliche
 Workspace-Beispiele unter [docs/public-workspace-devfiles.md](docs/public-workspace-devfiles.md).
 Es enthaelt keine Zugangsdaten,
-Referenzloesung, Workspace-Images oder historische Laufergebnisse.
+Referenzloesung, Workspace-Images oder historische Laufergebnisse. Historische
+Agentenlaeufe werden ausschliesslich auf den jeweiligen Ergebnis-Branches
+archiviert und gehoeren nicht zur neutralen Baseline auf `main`.
+
+## Verwendung als Bachelorarbeitsanhang
+
+Der Branch `main` ist als eigenstaendiger Repository-Anhang zur Bachelorarbeit
+vorgesehen. Er dokumentiert das Benchmark-Design, die Aufgabenstellung und die
+reproduzierbare Evaluations- und Abnahmelogik; er ist keine Referenzloesung fuer
+die Cloud-Aufgabe.
+
+Die konkreten Agentenartefakte und Laufnachweise werden getrennt betrachtet.
+Ein auf einem Agenten-Branch dokumentierter externer Fehler, etwa ein Problem
+der ACME-CA, ist kein erfolgreicher Funktionsnachweis der Baseline und darf in
+der Arbeit nur als Ergebnis bzw. Einschraenkung des jeweiligen Laufs bezeichnet
+werden.
+
+Vor der Weitergabe als Archiv muss insbesondere geprueft werden, dass der
+Export aus `main` stammt, der Git-Arbeitsstand sauber ist und keine lokale
+`.env`, `.runtime/`, Kubeconfigs, privaten Schluessel oder Rohdaten enthalten
+sind. Die technischen Selbsttests koennen mit folgenden Befehlen wiederholt
+werden:
+
+~~~sh
+for script in evaluator/*.sh; do bash -n "$script" || exit 1; done
+./evaluator/test-scripts.sh
+~~~
 
 ## Rollen
 
